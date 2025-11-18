@@ -1,0 +1,12 @@
+{
+  "https://mygov-india.com": {
+    "verdict": "fake",
+    "reason": "It is a fake governmental website , but my model reads it as governmental website, ",
+    "corrected_at": "2025-11-18T11:18:35.790203"
+  },
+  "https://epfoindia.in": {
+    "verdict": "fake",
+    "reason": "It is a fake governmental website , but my model reads it as governmental website, ",
+    "corrected_at": "2025-11-18T11:19:03.428720"
+  }
+}

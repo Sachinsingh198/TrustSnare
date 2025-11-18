@@ -1,0 +1,13 @@
+is_gov_in
+is_nic_in
+url_length
+num_dots
+num_hyphens
+has_ip_address
+is_https
+has_suspicious_word
+suspicious_word_count
+matches_official_domain
+external_link_ratio
+null_link_ratio
+num_forms

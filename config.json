@@ -1,0 +1,29 @@
+{
+  "project": {
+    "name": "TrustSnare",
+    "version": "2.0",
+    "description": "AI-Powered Government Website Authenticity Checker"
+  },
+  "api": {
+    "host": "localhost",
+    "port": 5000,
+    "debug": true
+  },
+  "dashboard": {
+    "host": "localhost",
+    "port": 8501
+  },
+  "extension": {
+    "name": "TrustSnare",
+    "version": "2.0",
+    "api_endpoint": "http://localhost:5000"
+  },
+  "ml_model": {
+    "algorithm": "AdaBoost",
+    "accuracy": "99.94%",
+    "training_samples": 16260,
+    "features": 13
+  },
+  "official_domains": 15,
+  "threat_factors": 5
+}

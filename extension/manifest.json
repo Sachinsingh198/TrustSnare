@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "TrustSnare - Website Protection",
+  "version": "2.0",
+  "description": "AI-powered browser extension to protect users from phishing and fake government websites",
+  
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "webNavigation",
+    "tabs",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TrustSnare - Check Website Safety"
+  },
+  
+  "icons": {
+    "16": "icon16.jpg",
+    "48": "icon48.jpg"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "blocked-script.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

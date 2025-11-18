@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustSnare - Website Blocked</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .threat-section {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.08) 0%, rgba(248, 113, 113, 0.05) 100%);
+            border-left: 4px solid #DC2626;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .threat-section h2 {
+            color: #DC2626;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .threat-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .threat-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border-left: 3px solid #F59E0B;
+        }
+
+        .threat-item strong {
+            color: #1F2937;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .threat-item span {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        .threat-factors {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .threat-factors h3 {
+            color: #1F2937;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .threat-factors ul {
+            list-style: none;
+        }
+
+        .threat-factors li {
+            color: #4B5563;
+            font-size: 14px;
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .threat-factors li:before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+
+        /* ========== RECOMMENDER SECTION ========== */
+
+        .recommender-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #E5E7EB;
+        }
+
+        .recommender-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .recommender-header h2 {
+            color: #10B981;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recommendation-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(52, 211, 153, 0.05) 100%);
+            border: 2px solid #10B981;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+        }
+
+        .recommendation-card .score {
+            display: inline-block;
+            background: #10B981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .recommendation-card h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-card p {
+            color: #6B7280;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .recommendation-card .url {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            color: #0369A1;
+            font-size: 12px;
+            word-break: break-all;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #0369A1;
+            padding-left: 12px;
+        }
+
+        .recommendation-card a {
+            display: inline-block;
+            background: #10B981;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-card a:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+
+        .no-recommendations {
+            background: #F3F4F6;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        /* ========== GUIDANCE SECTION ========== */
+
+        .guidance-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(99, 102, 241, 0.05) 100%);
+            border-left: 4px solid #3B82F6;
+            border-radius: 8px;
+        }
+
+        .guidance-section h3 {
+            color: #1E40AF;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .dos-donts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .dos {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #10B981;
+        }
+
+        .donts {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #DC2626;
+        }
+
+        .dos h4, .donts h4 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .dos h4 {
+            color: #10B981;
+        }
+
+        .donts h4 {
+            color: #DC2626;
+        }
+
+        .dos ul, .donts ul {
+            list-style: none;
+        }
+
+        .dos li, .donts li {
+            font-size: 13px;
+            color: #4B5563;
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .dos li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10B981;
+            font-weight: bold;
+        }
+
+        .donts li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #DC2626;
+            font-weight: bold;
+        }
+
+        /* ========== ACTIONS ========== */
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-proceed {
+            background: #EF4444;
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-proceed:hover {
+            background: #DC2626;
+        }
+
+        .btn-report {
+            background: #3B82F6;
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-report:hover {
+            background: #2563EB;
+        }
+
+        .btn-home {
+            background: #6B7280;
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-home:hover {
+            background: #4B5563;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .dos-donts {
+                grid-template-columns: 1fr;
+            }
+
+            .recommendation-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6B7280;
+        }
+
+        .spinner {
+            border: 3px solid #E5E7EB;
+            border-top: 3px solid #3B82F6;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🚨 Website Blocked</h1>
+            <p>This website has been detected as potentially malicious or phishing</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Threat Analysis -->
+            <div class="threat-section">
+                <h2>Threat Analysis</h2>
+                <div class="threat-details">
+                    <div class="threat-item">
+                        <strong>Threat Level</strong>
+                        <span id="threat-level">-</span>
+                    </div>
+                    <div class="threat-item">
+                        <strong>Risk Score</strong>
+                        <span id="threat-score">-</span>
+                    </div>
+                    <div class="threat-item">
+                        <strong>Original URL</strong>
+                        <span id="original-url" style="word-break: break-all;">-</span>
+                    </div>
+                </div>
+                <div class="threat-factors">
+                    <h3>Threat Factors:</h3>
+                    <ul id="threat-factors-list"></ul>
+                </div>
+            </div>
+
+            <!-- Recommender Section -->
+            <div class="recommender-section">
+                <div class="recommender-header">
+                    <h2>Official Website Recommendations</h2>
+                </div>
+                <div id="recommendations-container">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Finding official alternatives...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guidance Section -->
+            <div class="guidance-section">
+                <h3>What Should You Do?</h3>
+                <div class="dos-donts">
+                    <div class="dos">
+                        <h4>DO's</h4>
+                        <ul id="dos-list"></ul>
+                    </div>
+                    <div class="donts">
+                        <h4>DON'Ts</h4>
+                        <ul id="donts-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button class="btn btn-home" onclick="goHome()">Go to Safe Home</button>
+                <button class="btn btn-report" onclick="reportPhishing()">Report This Site</button>
+                <button class="btn btn-proceed" onclick="proceedAnyway()">Proceed Anyway (Not Recommended)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Parse threat data from URL
+        function getThreatData() {
+            const params = new URLSearchParams(window.location.search);
+            const threatData = params.get('threat');
+            if (threatData) {
+                try {
+                    return JSON.parse(decodeURIComponent(threatData));
+                } catch (e) {
+                    console.error('Error parsing threat data:', e);
+                }
+            }
+            return null;
+        }
+
+        // Display threat information
+        function displayThreatInfo(data) {
+            if (!data) return;
+
+            document.getElementById('threat-level').textContent = data.threat_level || 'HIGH';
+            document.getElementById('threat-score').textContent = (data.threat_score || 85) + '/100';
+            document.getElementById('original-url').textContent = data.original_url || 'Unknown';
+
+            // Display threat factors
+            const factorsList = document.getElementById('threat-factors-list');
+            if (data.threat_factors && data.threat_factors.length > 0) {
+                factorsList.innerHTML = data.threat_factors
+                    .map(factor => `<li>${factor}</li>`)
+                    .join('');
+            } else {
+                factorsList.innerHTML = '<li>Website exhibits suspicious characteristics</li>';
+            }
+        }
+
+        // Display recommendations
+        function displayRecommendations(recommendations) {
+            const container = document.getElementById('recommendations-container');
+            
+            if (!recommendations || recommendations.length === 0) {
+                container.innerHTML = `
+                    <div class="no-recommendations">
+                        <p>No official recommendations available for this website.</p>
+                        <p>Please visit the official government portal directly.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const cardsHTML = recommendations
+                .map((rec, index) => `
+                    <div class="recommendation-card">
+                        <div class="score">Match: ${rec.similarity_score || 0}%</div>
+                        <h3>${rec.service}</h3>
+                        <p>Visit the official government website for this service.</p>
+                        <div class="url">${rec.url}</div>
+                        <a href="${rec.url}" target="_blank" rel="noopener noreferrer">
+                            Go to Official Website →
+                        </a>
+                    </div>
+                `)
+                .join('');
+
+            container.innerHTML = `<div class="recommendation-cards">${cardsHTML}</div>`;
+        }
+
+        // Display guidance
+        function displayGuidance(data) {
+            if (!data || !data.guidance) return;
+
+            const guidance = data.guidance;
+
+            const dosList = document.getElementById('dos-list');
+            if (guidance.dos && guidance.dos.length > 0) {
+                dosList.innerHTML = guidance.dos
+                    .map(item => `<li>${item}</li>`)
+                    .join('');
+            }
+
+            const dontsList = document.getElementById('donts-list');
+            if (guidance.donts && guidance.donts.length > 0) {
+                dontsList.innerHTML = guidance.donts
+                    .map(item => `<li>${item}</li>`)
+                    .join('');
+            }
+        }
+
+        // Initialize
+        function init() {
+            const data = getThreatData();
+            if (data) {
+                displayThreatInfo(data);
+                displayRecommendations(data.recommendations);
+                displayGuidance(data);
+            }
+        }
+
+        // Button actions
+        function goHome() {
+            window.location.href = 'https://www.google.com';
+        }
+
+        function reportPhishing() {
+            const data = getThreatData();
+            const url = data ? data.original_url : 'Unknown';
+            window.location.href = `https://cybercrime.gov.in/?form=complaint`;
+        }
+
+        function proceedAnyway() {
+            const data = getThreatData();
+            if (data && data.original_url) {
+                // Show confirmation
+                const confirmed = confirm(
+                    'WARNING: You are about to visit a website that has been flagged as potentially malicious.\n\n' +
+                    'This action is NOT RECOMMENDED as your personal information may be at risk.\n\n' +
+                    'Do you want to proceed?'
+                );
+                if (confirmed) {
+                    window.location.href = data.original_url;
+                }
+            }
+        }
+
+        // Run on page load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
