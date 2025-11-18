@@ -639,7 +639,7 @@ This project is for educational and protective purposes. TrustSnare does not sto
 
 ---
 
-**Made with ❤️ by Rajat Jayanti**
+**Made with ❤️ by Sachin Singh**
 
 **Last Updated:** November 2025
 
